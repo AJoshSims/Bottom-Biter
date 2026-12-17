@@ -65,19 +65,19 @@ The following information will accompany each evaluation to support further anal
 
 ### Phase 1 — Evaluate
 
-[Individual stock evaluation — #1](https://github.com/AJoshSims/Bottom-Biter/issues/1)
+[Individual stock evaluation](https://github.com/AJoshSims/Bottom-Biter/milestone/1)
 
 Enter a ticker symbol and receive a comprehensive evaluation of the company's investment worthiness, including every criterion, its underlying data and its individual result.
 
 ### Phase 2 — Track
 
-[Watchlist management — #2](https://github.com/AJoshSims/Bottom-Biter/issues/2)
+[Watchlist management](https://github.com/AJoshSims/Bottom-Biter/milestone/2)
 
 Maintain a persistent watchlist of stocks and refresh their evaluations on demand.
 
 ### Phase 3 — Discover
 
-[Stock discovery — #3](https://github.com/AJoshSims/Bottom-Biter/issues/3)
+[Stock discovery](https://github.com/AJoshSims/Bottom-Biter/milestone/3)
 
 Automatically identify stocks that satisfy the mandatory investment criteria across a defined universe of securities.
 
