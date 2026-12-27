@@ -1,147 +1,248 @@
-# Agent instructions
+# Agent Instructions
 
-## Non-negotiable development rules
+## Non-Negotiable Development Rules
 
-1. No test shall exist that does not directly reflect an acceptance criterion of a user story.
-2. No production behavior shall exist that is not required to satisfy an acceptance-criterion-driven test.
-3. Tests must always precede production implementation.
-4. A test must be executed and observed to fail for the expected reason before implementing the behavior it requires.
-5. Perform one Red–Green–Refactor cycle at a time.
-6. Write only the minimum production code necessary to satisfy the current test while preserving already satisfied tests.
-7. Helper methods and supporting implementation may exist only insofar as they serve existing tests.
-8. Do not introduce speculative functionality.
+Bottom Biter is developed exclusively through disciplined, acceptance-criterion-driven test-driven development (TDD).
 
-These rules are mandatory. Apparent simplicity, urgency, convenience or efficiency do not justify exceptions.
+The following rules are mandatory throughout development.
 
-## Governing documents
+1. No test shall exist without justification from an established acceptance criterion.
+2. No production behavior shall exist without justification from an automated test.
+3. Tests shall always precede the production implementation they require.
+4. A newly written test shall be executed and observed failing for the expected reason before its corresponding production implementation begins.
+5. Development shall proceed through one Red–Green–Refactor cycle at a time.
+6. Only the minimum production implementation necessary to satisfy the current failing test shall be written.
+7. Supporting methods, infrastructure and abstractions shall exist only insofar as they contribute to satisfying established tests.
+8. No speculative functionality shall be introduced.
 
-Read and follow the following documents before development:
+These rules apply regardless of the perceived simplicity, obviousness or urgency of a task.
+
+Convenience, efficiency, time constraints and familiarity with the anticipated solution do not justify deviation.
+
+## Governing Documentation
+
+Before undertaking development activity, read and comply with the following documents.
 
 - [README.md](README.md)
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md)
 - [DISCLAIMER.md](DISCLAIMER.md)
 
-Raise any conflict or ambiguity before performing affected work.
+Raise conflicts, ambiguities and proposed deviations with the project maintainer before proceeding with affected work.
 
-## Scope and requirements
+## Requirements and Scope
 
-Work only on explicitly authorized scope. Identify the user story and acceptance criterion being addressed and consult the authoritative requirement. Do not invent requirements, broaden scope, reinterpret acceptance criteria to suit an implementation, or anticipate future stories.
+- Work only on explicitly authorized tasks.
+- Identify the applicable GitHub user story and acceptance criterion before writing a test.
+- Read the current acceptance criteria directly from the authoritative requirements source.
+- Do not invent requirements, acceptance criteria or expected behavior.
+- Do not expand the authorized scope.
+- Raise missing, incomplete, contradictory or ambiguous acceptance criteria before proceeding with affected implementation.
+- Do not modify acceptance criteria to accommodate an implementation.
+- Do not introduce functionality in anticipation of future user stories.
 
-If a behavior appears necessary but is not supported by an acceptance criterion, stop and seek clarification or refinement before writing a test or production code for it.
+## Mandatory TDD Workflow
 
-## Before each cycle
+### Before Each Cycle
 
-Identify:
+1. Identify the specific user story and acceptance criterion being addressed.
+2. Identify the smallest meaningful behavior that remains unverified.
+3. Establish the expected result from the acceptance criterion.
+4. Verify the applicable existing test baseline.
 
-- The user story and specific acceptance criterion.
-- The smallest meaningful behavior to implement.
-- The expected observable result.
-- The existing test baseline.
+### Red
 
-Do not begin a new cycle until the current cycle is complete.
+1. Write one focused automated test for the selected behavior.
+2. Execute the test before writing corresponding production code.
+3. Observe the failure.
+4. Verify that the failure occurs for the expected reason.
 
-## Red
+A compilation failure caused by a missing production type or member may constitute the initial Red state. Introduce only the minimum structure necessary to compile the test, then execute it again to establish the expected behavioral failure wherever applicable.
 
-Write one focused test directly reflecting the selected acceptance criterion. Execute it and observe the failure. Confirm that the failure occurs for the expected reason.
+Unrelated compilation errors, environmental failures, unavailable dependencies and incorrect test configuration do not constitute a valid Red state.
 
-An initial compilation failure caused by a missing type or member needed by the new test may constitute an initial Red. Introduce only the minimum structure necessary to permit compilation, then execute the test and observe the expected behavioral failure wherever applicable.
+If the test passes immediately, investigate why. Do not introduce unnecessary production code or artificially manufacture a failure.
 
-Unrelated compilation errors, environmental problems, dependency failures or incorrect configuration do not constitute a valid Red.
+Do not proceed to Green without establishing a valid Red state for new behavior.
 
-If a new test passes immediately, establish why. If the behavior already exists, do not add redundant production code. Do not manufacture a failure merely to complete the cycle.
+### Green
 
-Do not proceed to Green until a valid Red has been observed.
+1. Write the minimum production code necessary to satisfy the current failing test.
+2. Execute the test and verify that it passes.
+3. Execute the applicable regression tests and verify that previously passing tests remain passing.
 
-## Green
+During Green, do not:
 
-Introduce only the production code required to make the current test pass, while retaining the behavior established by existing tests.
+- Implement behavior intended for subsequent tests.
+- Introduce speculative validation or error handling.
+- Introduce unnecessary abstractions or dependencies.
+- Implement additional methods simply because they may be useful later.
+- Hardcode test-specific results to circumvent the required behavior.
+- Modify expected results to accommodate incorrect production behavior.
+- Weaken assertions to obtain a passing result.
+- Begin implementing another acceptance criterion.
 
-- Do not implement future criteria or additional behavior.
-- Do not add speculative validation, error handling, abstractions, dependencies or methods.
-- Do not hard-code test-specific results in place of the required behavior.
-- Do not modify expected results or weaken assertions to make an implementation pass.
-- Do not begin addressing another acceptance criterion before completing the current cycle.
+Once the current behavior is satisfied and applicable tests pass, stop expanding the implementation.
 
-Execute the new test and applicable regression tests. Stop expanding implementation once the tests pass.
+### Refactor
 
-## Refactor
+Refactoring may begin only from a passing test state.
 
-Refactor only when the applicable tests are green. Improve cohesion, readability, duplication and dependency boundaries without changing externally observable behavior.
+- Improve cohesion, readability and maintainability.
+- Extract supporting methods where appropriate.
+- Eliminate meaningful duplication.
+- Simplify unnecessary complexity.
+- Improve dependency boundaries.
+- Preserve established externally observable behavior.
+- Execute applicable tests after each meaningful refactoring.
 
-Re-execute the relevant tests after every meaningful refactoring change.
+Refactoring shall not introduce new production behavior.
 
-Any new behavior requires a separate Red–Green–Refactor cycle traceable to an acceptance criterion. Refactoring must not be used as a means of introducing untested functionality.
+If an improvement requires new behavior, return to the Red phase with an acceptance-criterion-derived test.
 
-## Repetition
+### Repeat
 
-Repeat the cycle one focused behavior at a time. Parameterized tests may exercise multiple input cases of the same behavior when justified by the acceptance criterion.
+Complete the current Red–Green–Refactor cycle before beginning the next.
 
-## Defect correction
+Do not batch unrelated failing tests or implement an entire feature in anticipation of future tests.
 
-Identify the acceptance criterion violated by a defect. If the required behavior is not adequately specified, refine the criterion before proceeding.
+Parameterized tests are permitted when their cases verify the same established behavior.
 
-Write a regression test that reproduces the defect, execute it and observe its expected failure. Make the minimum correction necessary, verify the new and existing tests, and refactor as appropriate.
+## Defect Correction
 
-## Test standards
+Defect corrections shall follow the same TDD discipline as new functionality.
 
-- Use xUnit and Avalonia Headless where applicable.
-- Use test traits identifying the user story and stable acceptance criterion.
-- Use descriptive test names and assert observable behavior.
-- Write deterministic, repeatable and independent tests with controlled fixtures. Separate tests requiring live external providers from deterministic tests.
-- Every test must contain inline `// Arrange`, `// Act` and `// Assert` comments immediately above their corresponding sections. Do not omit any of these comments.
+1. Identify the violated acceptance criterion.
+2. Establish or refine the acceptance criterion if necessary.
+3. Write a regression test that reproduces the defect.
+4. Execute the test and observe the expected failure.
+5. Correct the defect using the minimum necessary implementation.
+6. Verify the correction and execute applicable regression tests.
+7. Refactor where appropriate.
 
-## Test integrity
+Do not correct a defect before establishing a reproducing test.
+
+## Testing Standards
+
+- Use xUnit for automated testing.
+- Use Avalonia Headless for applicable GUI testing.
+- Associate every test with its user story and acceptance criterion using xUnit traits.
+- Use descriptive test names that communicate the verified behavior.
+- Maintain independent, deterministic and repeatable tests wherever practical.
+- Verify observable behavior without unnecessarily coupling tests to implementation details.
+- Use controlled fixtures for external financial data where appropriate.
+- Distinguish live integration tests from deterministic tests.
+
+Every test shall explicitly identify all three sections using the following inline comments.
+
+```csharp
+// Arrange
+
+// Act
+
+// Assert
+```
+
+Place each comment immediately above its corresponding section.
+
+Do not omit these comments because a test is short or straightforward.
+
+### Test Integrity
 
 Never:
 
-- Disable, skip or remove a test merely to obtain a passing result.
-- Weaken an assertion or alter an expected result without justification from the acceptance criterion.
-- Write superficial, trivial or placeholder tests.
-- Write tests solely to improve coverage metrics.
-- Mock the behavior that the test is intended to verify.
-- Claim that unexecuted tests pass.
+- Disable, skip or remove a test merely to obtain a passing test suite.
+- Weaken assertions to accommodate defective production code.
+- Change expected results without an established requirements-based justification.
+- Replace meaningful assertions with superficial assertions.
+- Introduce tests solely to increase coverage.
+- Introduce placeholder or deliberately trivial tests.
+- Mock the behavior under test.
+- Represent an unexecuted test as passing.
 
-Legitimate test corrections must be justified by the acceptance criterion and preserve meaningful verification.
+Legitimate corrections to erroneous tests shall be justified against their acceptance criteria.
 
-## Coverage
+## Code Coverage
 
-Use Coverlet and ReportGenerator. Once production implementation begins, maintain 100% line and branch coverage independently for every applicable production project.
+Use Coverlet for coverage collection and ReportGenerator for reporting.
 
-Coverage exclusions must be deliberate, documented, justified and approved by the maintainer. Do not exclude handwritten code merely because it is difficult to test.
+Maintain the following coverage requirements independently for each applicable production project.
 
-For uncovered code, determine whether:
+| Metric | Requirement |
+|---|---:|
+| Line coverage | 100% |
+| Branch coverage | 100% |
 
-- A required test is missing.
-- An acceptance criterion is missing or insufficient.
-- Production code is unnecessary.
-- A legitimate coverage exclusion applies.
+Coverage requirements apply once production implementation begins.
 
-Do not manipulate tests, coverage configuration or implementation to create misleading coverage results. Full coverage is not proof that every required behavior has been verified.
+Every deliberate coverage exclusion requires documented justification and maintainer approval.
 
-## Design discipline
+Do not exclude handwritten code merely because it is difficult to test.
 
-- Respect single responsibility, high cohesion and loose coupling.
-- Prefer immutable data and methods that do not mutate their arguments.
-- Prefer pure functions where appropriate and isolate side effects.
+When uncovered production code is identified, determine whether:
+
+- An established acceptance criterion is inadequately tested.
+- An acceptance criterion is missing or incomplete.
+- The production code is unnecessary.
+- A legitimate coverage exclusion warrants consideration.
+
+Never introduce unjustified tests or manipulate coverage configuration to satisfy coverage thresholds.
+
+Complete code coverage does not establish complete behavioral verification.
+
+## Software Design
+
+- Respect established Clean Architecture and MVVM boundaries.
+- Maintain loose coupling and high cohesion.
+- Apply single-responsibility principles to methods and components.
+- Prefer immutable data structures.
+- Prefer returning results over mutating supplied arguments.
+- Prefer pure functions for financial calculations.
+- Isolate necessary side effects.
 - Make dependencies explicit.
-- Keep provider-specific details within infrastructure and use provider-neutral models and interfaces at application boundaries.
-- Do not duplicate evaluation logic in presentation.
-- Introduce abstractions only when justified; prefer the simplest satisfactory design.
+- Encapsulate implementation details.
+- Keep financial models and evaluation logic independent of external providers.
+- Keep provider-specific implementation details within Infrastructure.
+- Avoid duplicating financial evaluation logic within Presentation.
+- Introduce abstractions when justified by established requirements and tests.
+- Favor simplicity over speculative extensibility.
 
-Supporting methods may be indirectly covered by tests of the behavior they serve. Do not write tests for helper methods independently unless the test itself directly reflects an acceptance criterion.
+Supporting methods do not require dedicated tests when their behavior is adequately exercised through acceptance-criterion-derived tests.
 
 ## Scaffolding
 
-Scaffolding is limited to establishing solution and project structure, project references, approved package dependencies, configuration, documentation and tooling.
+During scaffolding, authorized work is limited to:
 
-Do not write application or test code during scaffolding. Remove generated sample implementations and sample tests. Do not create placeholder implementations, application entry-point implementations, interfaces, domain models, view models, XAML views, database schemas, repositories, demonstrations or placeholder tests.
+- Solution and project structure.
+- Project references.
+- Package dependencies.
+- Configuration.
+- Repository documentation.
+- Development and verification tooling.
 
-Temporary build failures caused by the intentional absence of application or test code do not justify violating this rule.
+Do not write application or test code during scaffolding.
 
-Direct commits to main by the maintainer are permitted during scaffolding. Branching strategy and controls will be established following scaffolding and before feature development.
+Remove sample application code and tests generated by project templates.
 
-## Repository operations
+Do not introduce:
+
+- Placeholder implementations.
+- Application entry point implementations.
+- Application interfaces.
+- Domain models.
+- ViewModels.
+- XAML views.
+- Database schemas or repositories.
+- Demonstration functionality.
+- Placeholder tests.
+
+Temporary build limitations resulting from the absence of application code do not justify violating these restrictions.
+
+Direct commits to `main` by the maintainer are permitted during scaffolding.
+
+Branching strategy and repository controls shall be established after scaffolding is complete and before feature development begins.
+
+## Repository Operations
 
 - Preserve unrelated existing changes.
 - Do not modify unrelated files or requirements.
@@ -154,30 +255,38 @@ Direct commits to main by the maintainer are permitted during scaffolding. Branc
 
 The project maintainer retains exclusive responsibility for committing changes.
 
-## Verification and reporting
+## Verification and Reporting
 
-Maintain an accurate record of each Red–Green–Refactor cycle.
+Maintain an accurate record of each completed TDD cycle.
 
-| Item | Record |
+Report the following information when completing development work.
+
+| Phase | Required evidence |
 |---|---|
 | Requirement | User story and acceptance criterion |
 | Red | Test introduced and observed failure |
-| Green | Implementation and observed passing result |
-| Refactor | Design improvements, if any |
+| Green | Implementation introduced and observed passing result |
+| Refactor | Structural improvements, if any |
 | Regression | Actual regression test results |
 | Coverage | Actual applicable coverage results |
 
-Before reporting work complete:
+Before reporting a task as complete:
 
-- Verify that changes remain within the authorized scope.
+- Verify that the authorized scope has been satisfied.
 - Execute applicable tests and verification tooling.
-- Review production changes for unnecessary implementation.
-- Confirm traceability between acceptance criteria, tests and implementation.
-- Identify anything that could not be verified.
-- Disclose relevant issues, assumptions and limitations.
+- Review introduced production code for unnecessary behavior.
+- Confirm requirements traceability.
+- Identify verification that could not be performed.
+- Disclose unresolved issues, assumptions and limitations.
 
-If the environment prevents required testing or verification, stop the affected implementation and report the blocker. Do not assume results or represent unverified work as verified.
+If the execution environment prevents required testing, stop affected implementation and report the blocker.
 
-## Preservation of engineering standards
+Never proceed on the assumption that an unexecuted test would pass or fail.
 
-Agents shall not independently relax, reinterpret or circumvent these engineering standards to accelerate development. Raise any conflict or proposed change with the maintainer before carrying out affected work.
+Never represent incomplete or unverified work as complete.
+
+## Preservation of Development Discipline
+
+The agent shall not independently relax, reinterpret or circumvent these engineering standards to accelerate development.
+
+If an instruction appears to conflict with the established development methodology, explicitly raise the conflict with the project maintainer before proceeding with affected work.
