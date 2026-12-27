@@ -1,8 +1,8 @@
 # Bottom Biter
 
-**A mobile application for identifying potential investment opportunities in stocks trading near historical lows.**
+**A cross-platform application for identifying potential investment opportunities in stocks trading near historical lows.**
 
-[MIT License](https://github.com/AJoshSims/Bottom-Biter/blob/main/LICENSE) · [Project Board](https://github.com/users/AJoshSims/projects/1) · [Product Backlog](https://github.com/AJoshSims/Bottom-Biter/issues)
+[Apache 2.0 License](https://github.com/AJoshSims/Bottom-Biter/blob/main/LICENSE) · [Project Board](https://github.com/users/AJoshSims/projects/1) · [Product Backlog](https://github.com/AJoshSims/Bottom-Biter/issues)
 
 ## Motivation
 
@@ -40,9 +40,9 @@ The current stock price must be within 3% of either its 52-week or two-year intr
 
 The following information will accompany each evaluation to support further analysis.
 
-- Authorized share repurchases
+- Remaining unused share buyback authorization
 - Net debt, calculated as total debt less cash and cash equivalents
-- Days until the next earnings announcement
+- Next earnings announcement date
 
 ## Roadmap
 
@@ -64,12 +64,31 @@ Maintain a persistent watchlist of stocks and refresh their evaluations on deman
 
 Automatically identify stocks that satisfy the mandatory investment criteria across a defined universe of securities.
 
+## Data sources
+
+Bottom Biter initially targets the following data providers:
+
+- [Yahoo Finance](https://finance.yahoo.com/)
+- [SEC EDGAR](https://www.sec.gov/edgar)
+
+## Target platforms
+
+- Windows
+- macOS
+- Linux
+- Android
+- iOS
+
 ## Disclaimer
 
 Bottom Biter is a personal investment research tool. The investment criteria reflect the author's individual strategy and have not been established as predictors of investment performance.
 
 Nothing presented by this application constitutes financial advice or a recommendation to purchase or sell securities.
 
+See the [full disclaimer](DISCLAIMER.md) for further information.
+
 ## License
 
-Distributed under the [MIT License](https://github.com/AJoshSims/Bottom-Biter/blob/main/LICENSE).
+Copyright 2026 Joshua Sims
+
+Distributed under the [Apache License 2.0](https://github.com/AJoshSims/Bottom-Biter/blob/main/LICENSE).
