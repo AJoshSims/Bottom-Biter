@@ -32,23 +32,6 @@ A stock must satisfy all mandatory entry criteria to be considered worthy of fur
 
 Free cash flow must be positive in each of the two most recently reported quarters.
 
-### Creditworthiness
-
-| Criterion | Requirement |
-|---|---|
-| Credit rating | BBB− or higher |
-| Current credit spread | Below 200 basis points |
-| 20-trading-day credit spread trend | Steady or narrowing |
-| 60-trading-day credit spread trend | Steady or narrowing |
-
-Credit spread trends are calculated by comparing five-trading-day averages across each respective lookback period.
-
-| Change | Classification |
-|---|---|
-| Less than −5 basis points | Narrowing |
-| −5 to +5 basis points, inclusive | Steady |
-| Greater than +5 basis points | Widening |
-
 ### Historical price proximity
 
 The current stock price must be within 3% of either its 52-week or two-year intraday low.
