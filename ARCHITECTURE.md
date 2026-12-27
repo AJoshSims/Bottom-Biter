@@ -2,109 +2,202 @@
 
 ## Overview
 
-Bottom Biter is a standalone cross-platform application built with C# and .NET 10. Data acquisition, persistence and evaluation occur locally on the user's device. No application server is required.
+Bottom Biter is a standalone, cross-platform application developed using C# and .NET 10.
 
-The architecture follows clean architecture principles and the Model-View-ViewModel (MVVM) pattern. Loose coupling, high cohesion, separation of concerns and dependency inversion guide architectural decisions.
+The application follows Clean Architecture and the Model-View-ViewModel (MVVM) presentation pattern, emphasizing loose coupling, high cohesion, separation of concerns and dependency inversion.
 
-Target platforms are Windows, macOS, Linux, Android and iOS.
+Financial evaluation and data acquisition are performed locally without requiring a dedicated application server.
 
-## Technology stack
+## Target Platforms
 
-| Concern | Technology |
+- Windows
+- macOS
+- Linux
+- Android
+- iOS
+
+## Technology Stack
+
+| Component | Technology |
 |---|---|
-| Language and runtime | C# / .NET 10 |
-| User interface | Avalonia / XAML |
-| MVVM | CommunityToolkit.Mvvm |
-| Local persistence | SQLite / Microsoft.Data.Sqlite |
-| Data access | Direct parameterized SQL |
+| Programming language | C# |
+| Runtime | .NET 10 LTS |
+| Graphical user interface | Avalonia |
+| UI markup | XAML |
+| Presentation pattern | MVVM |
+| MVVM toolkit | CommunityToolkit.Mvvm |
+| Database | SQLite |
+| Database access | Microsoft.Data.Sqlite |
 | Dependency injection | Microsoft.Extensions.DependencyInjection |
 | Logging | Microsoft.Extensions.Logging |
-| HTTP | HttpClient |
-| JSON | System.Text.Json |
-| XML | System.Xml.Linq |
-| HTML | AngleSharp |
+| HTTP communication | HttpClient |
+| JSON parsing | System.Text.Json |
+| XML parsing | System.Xml.Linq |
+| HTML parsing | AngleSharp |
 
-## Solution structure
+## Solution Organization
 
-```
-src/
-  BottomBiter.Domain/
-  BottomBiter.Application/
-  BottomBiter.Infrastructure/
-  BottomBiter.Presentation/
-  BottomBiter.Desktop/
-  BottomBiter.Android/
-  BottomBiter.iOS/
-tests/
-  BottomBiter.Domain.Tests/
-  BottomBiter.Application.Tests/
-  BottomBiter.Infrastructure.Tests/
-  BottomBiter.Presentation.Tests/
+```text
+Bottom-Biter/
+├── src/
+│   ├── BottomBiter.Domain/
+│   ├── BottomBiter.Application/
+│   ├── BottomBiter.Infrastructure/
+│   ├── BottomBiter.Presentation/
+│   ├── BottomBiter.Desktop/
+│   ├── BottomBiter.Android/
+│   └── BottomBiter.iOS/
+└── tests/
+    ├── BottomBiter.Domain.Tests/
+    ├── BottomBiter.Application.Tests/
+    ├── BottomBiter.Infrastructure.Tests/
+    └── BottomBiter.Presentation.Tests/
 ```
 
 ### Domain
 
-Contains financial models, calculations and investment evaluation rules. The domain does not depend on external providers, persistence, platform-specific facilities or the presentation layer.
+Contains financial models, calculations and investment evaluation rules.
+
+The Domain project shall remain independent of application orchestration, external data providers, persistence mechanisms and presentation technologies.
 
 ### Application
 
-Coordinates use cases and declares the interfaces required to acquire and persist data. It depends on the domain, not infrastructure implementations.
+Contains application use cases, orchestration and abstractions for external dependencies.
+
+Coordinates data acquisition, persistence and domain operations without depending on concrete infrastructure implementations.
 
 ### Infrastructure
 
-Implements data acquisition, parsing, normalization, local persistence and database migrations. Provider-specific details are contained within this layer.
+Contains concrete implementations of external dependency abstractions, including:
+
+- Financial data acquisition.
+- Provider-specific response parsing and normalization.
+- Local persistence.
+- Database access and schema migrations.
 
 ### Presentation
 
-Contains shared Avalonia views and view models. Presentation invokes application use cases and displays their results. It does not communicate directly with external providers or duplicate evaluation logic.
+Contains shared Avalonia views and ViewModels.
 
-### Platform projects
+ViewModels coordinate user interaction through Application use cases. Presentation shall not duplicate financial evaluation logic or communicate directly with external data providers.
 
-Desktop, Android and iOS are platform-specific entry points and composition roots. They compose the application and configure its dependencies.
+### Platform Projects
 
-## Dependency direction
+Desktop, Android and iOS projects provide platform-specific initialization, configuration, packaging and dependency composition.
 
-- Domain has no dependencies on other application projects.
-- Application depends on Domain.
-- Infrastructure depends on Application and, where necessary, Domain.
-- Presentation depends on Application and, where necessary, Domain.
-- Platform projects compose the layers.
-- Circular dependencies are prohibited.
+Application functionality shall reside in shared projects wherever practical.
 
-## Data acquisition
+### Test Projects
 
-| Data | Initial provider |
+Test projects correspond to their respective production layers.
+
+Testing standards and development methodology are defined in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Dependency Boundaries
+
+- Domain shall not depend on other application layers.
+- Application may depend on Domain.
+- Infrastructure may depend on Application and Domain.
+- Presentation may depend on Application and Domain.
+- Platform projects compose the required concrete implementations.
+
+Dependencies shall not introduce circular references.
+
+## Financial Data Acquisition
+
+### Initial Data Providers
+
+| Information | Provider |
 |---|---|
 | Stock identity | SEC EDGAR |
-| Current price | Yahoo Finance |
-| Historical intraday lows and stock splits | Yahoo Finance |
-| Insider transactions | SEC EDGAR |
-| Operating cash flow and capital expenditures | SEC EDGAR |
-| Remaining unused share repurchase authorization | SEC EDGAR |
-| Debt and cash and cash equivalents | SEC EDGAR |
+| Current stock price | Yahoo Finance |
+| Historical stock prices | Yahoo Finance |
+| Historical stock splits | Yahoo Finance |
+| Insider activity | SEC EDGAR |
+| Operating cash flow | SEC EDGAR |
+| Capital expenditures | SEC EDGAR |
+| Remaining unused share buyback authorization | SEC EDGAR |
+| Debt and cash equivalents | SEC EDGAR |
 | Next earnings announcement date | Yahoo Finance |
 
-Application-layer interfaces represent specific data acquisition capabilities independently of providers. Infrastructure implements these interfaces. Provider selection occurs through dependency injection.
+### Provider Abstraction
 
-Provider-specific identifiers, formats and response structures remain encapsulated in infrastructure wherever practical. Shared HTTP and session facilities may be used to avoid redundant requests where justified.
+Data acquisition shall use capability-specific, provider-independent interfaces defined within Application.
 
-Yahoo Finance acquisition will be implemented in C#, using YFSharp, YFinance.NET and yfinance as references, subject to applicable licensing and attribution requirements. SEC EDGAR acquisition will use official APIs and publicly accessible filings, observing SEC fair access requirements.
+Concrete provider implementations shall reside within Infrastructure.
 
-## Persistence and freshness
+Provider selection shall be managed through dependency injection.
 
-SQLite is the local database. Direct parameterized SQL is used instead of an ORM.
+Provider-specific identifiers, response formats and acquisition mechanisms shall remain encapsulated within Infrastructure wherever practical.
 
-- Current prices, current-session lows and next earnings announcement dates are retrieved on demand.
-- Completed historical daily lows and stock split information may be stored and retrieved incrementally. Historical information must account for corrections and corporate actions.
-- SEC-derived data may be reused when the authoritative source is unchanged. New or amended filings must be considered before reusing previously extracted information.
-- Stored data retains relevant source identifiers, reporting dates and extraction metadata to support provenance and freshness decisions.
-- Watchlists are persisted locally. Cross-device synchronization is not part of the standalone architecture.
-- Evaluation results are calculated on demand rather than persisted.
+Financial models and evaluation logic shall remain independent of external data providers.
 
-## Evaluation
+### Yahoo Finance
 
-The application coordinates retrieval of required data. Domain rules determine whether each mandatory criterion is satisfied. The presentation layer displays the evaluation and its underlying data, alongside supplemental statistics.
+Yahoo Finance data shall be retrieved through a custom native C# implementation, using the following open-source projects as implementation references:
 
-## Architectural evolution
+- YFSharp
+- YFinance.NET
+- yfinance
 
-Architecture and implementation emerge through acceptance-criterion-driven test-driven development. No speculative implementations, interfaces or abstractions are introduced merely to anticipate future requirements.
+Applicable licensing and attribution requirements shall be observed when incorporating third-party code.
+
+### SEC EDGAR
+
+SEC EDGAR data shall be retrieved through a custom native C# implementation utilizing applicable SEC APIs and publicly accessible filings.
+
+Acquisition shall comply with SEC fair access requirements.
+
+### Shared Acquisition Infrastructure
+
+Provider implementations shall reuse common communication, session management, response retrieval and parsing infrastructure where appropriate.
+
+Redundant network requests shall be avoided.
+
+## Persistence
+
+SQLite shall provide local persistence.
+
+Database access shall utilize direct, parameterized SQL through Microsoft.Data.Sqlite without an object-relational mapping framework.
+
+Database schemas shall represent normalized, provider-independent financial information while retaining appropriate source provenance.
+
+### Data Freshness
+
+Current stock prices, current trading-session lows and upcoming earnings dates shall be refreshed when requested.
+
+Completed historical daily lows and stock split events shall be persisted and updated incrementally.
+
+Historical price records shall be reconciled when corrections or corporate actions affect their validity.
+
+SEC EDGAR data shall utilize source-aware persistence. Previously acquired information may be reused when its underlying source remains current and unchanged.
+
+Relevant source identifiers, reporting dates and extraction metadata shall be retained to support validation and reconciliation.
+
+### User Data
+
+User-managed watchlists shall persist locally between application sessions.
+
+Cross-device synchronization is outside the current architectural scope.
+
+### Evaluation Results
+
+Financial evaluations shall be calculated on demand using the applicable financial data.
+
+Evaluation results shall not be persistently stored.
+
+## Financial Evaluation
+
+Financial calculations and investment evaluation rules shall reside within Domain.
+
+Evaluation logic shall be independent of data acquisition, persistence and presentation.
+
+The Application layer shall coordinate evaluation operations and return the results required by Presentation.
+
+## Architectural Evolution
+
+Architectural abstractions and implementation details shall emerge through acceptance-criterion-driven test-driven development.
+
+No speculative functionality or unnecessary extensibility shall be introduced.
+
+Architectural decisions shall be revisited when established requirements or technical findings warrant a change.
