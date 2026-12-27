@@ -1,37 +1,98 @@
 # Contributing
 
-## Development philosophy
+## Development Philosophy
 
-Bottom Biter follows disciplined, requirements-driven test-driven development. Correctness, simplicity, maintainability, loose coupling and high cohesion are priorities.
+Bottom Biter shall be developed through disciplined, requirements-driven test-driven development (TDD).
 
-Requirements are organized into milestones, epics, user stories and acceptance criteria. Tests establish the behavior required by acceptance criteria, and production implementation exists to satisfy those tests.
+Development shall prioritize correctness, simplicity, maintainability, loose coupling and high cohesion.
 
-Every test must be traceable to an acceptance criterion. Every production behavior must be justified by a test. Helper methods may be exercised indirectly through the tests they serve. If an acceptance criterion is missing or unclear, refine the story before implementing behavior.
+## Requirements Traceability
 
-## Test-driven development
+Development shall follow the established requirements hierarchy:
 
-Follow Red–Green–Refactor for each small increment of behavior.
+1. Milestone
+2. Epic
+3. User story
+4. Acceptance criteria
+5. Tests
+6. Implementation
 
-1. **Red:** Identify the acceptance criterion, write a focused test and execute it. Observe a failure for the expected reason.
-2. **Green:** Write only the production code required to satisfy the test. Execute the test and relevant regression tests.
-3. **Refactor:** Improve the design without changing behavior. Re-execute the tests to confirm that behavior remains unchanged.
+Every test shall trace back to at least one established acceptance criterion.
 
-Do not write implementation first and retrofit tests afterward.
+Every production behavior shall be justified by one or more tests.
 
-## Code design
+Supporting methods, abstractions and infrastructure shall exist only insofar as they contribute to satisfying established requirements. Such components do not necessarily require dedicated tests when their behavior is adequately exercised through other tests.
 
-- Follow SOLID principles, especially single responsibility and dependency inversion.
-- Favor highly cohesive methods with explicit dependencies.
-- Prefer immutable data, pure functions and methods that do not mutate their arguments.
-- Encapsulate implementation details and isolate side effects.
-- Avoid duplication without introducing unnecessary abstractions.
-- Apply YAGNI: do not implement capabilities that are not required.
+When a missing or incomplete requirement is identified, the applicable acceptance criteria shall be established or refined before implementation.
+
+## Test-Driven Development
+
+All production implementation shall follow the Red–Green–Refactor cycle.
+
+### Red
+
+- Identify the acceptance criterion being addressed.
+- Write a test that verifies the required behavior.
+- Execute the test and observe that it fails for the expected reason.
+
+### Green
+
+- Write only the production code necessary to satisfy the test.
+- Execute the test and verify that it passes.
+- Ensure that previously passing tests remain passing.
+
+### Refactor
+
+- Improve the implementation's structure, readability and maintainability.
+- Eliminate unnecessary duplication and complexity.
+- Preserve established behavior.
+- Execute the applicable tests and verify that they remain passing.
+
+Production code shall not precede its corresponding tests.
+
+Tests shall not be retrofitted around an existing implementation as a substitute for TDD.
+
+## Software Design
+
+Development shall adhere to the following principles:
+
+- SOLID design principles.
+- Loose coupling and high cohesion.
+- Separation of concerns.
+- Explicit dependencies.
+- Single-responsibility methods and components.
+- Encapsulation of implementation details.
+- Immutability where practical.
+- Non-mutating method arguments wherever practical.
+- Pure functions for financial calculations.
+- Isolation of necessary side effects.
+- Elimination of unnecessary duplication.
+- Simplicity over speculative extensibility.
+
+Methods shall perform cohesive, clearly defined responsibilities.
+
+Methods should return results rather than mutate their arguments wherever practical.
+
+No functionality shall be implemented solely in anticipation of hypothetical future requirements.
+
+Architectural boundaries shall conform to [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Testing
 
-Testing uses xUnit and Avalonia Headless. Use descriptive names, independent and repeatable tests, controlled inputs and assertions on observable behavior.
+### Testing Tools
 
-Each test must contain inline comments immediately above its respective sections:
+| Purpose | Tool |
+|---|---|
+| Automated testing | xUnit |
+| Graphical user interface testing | Avalonia Headless |
+| Code coverage | Coverlet |
+| Coverage reporting | ReportGenerator |
+
+### Test Structure
+
+Every test shall follow the Arrange–Act–Assert pattern.
+
+Each section shall be explicitly identified by its corresponding inline comment:
 
 ```csharp
 // Arrange
@@ -41,30 +102,116 @@ Each test must contain inline comments immediately above its respective sections
 // Assert
 ```
 
-Use xUnit traits to identify the originating story and stable acceptance criterion. Test successful, boundary and failure behavior when required by the acceptance criteria. Use deterministic fixtures; distinguish live integration tests from deterministic tests. Reuse provider contract tests where warranted. Platform-specific functionality requiring a device should be verified with appropriate device tests.
+Tests shall use descriptive names that communicate the behavior being verified.
 
-## Code coverage
+### Test Quality
 
-Use Coverlet for coverage collection and ReportGenerator for coverage reporting.
+Tests shall be:
 
-Once production implementation begins, the target is 100% line and branch coverage for each applicable production project. Any exclusion must be explicitly justified, documented and approved.
+- Derived from established acceptance criteria.
+- Independent and repeatable.
+- Deterministic wherever practical.
+- Readable and maintainable.
+- Focused on required behavior rather than unnecessary implementation details.
 
-Do not write tests solely to increase coverage. Investigate uncovered code to determine whether a required test or acceptance criterion is missing, the code is unnecessary, or a legitimate exclusion applies. Full coverage alone does not demonstrate complete behavioral verification.
+Successful behavior, boundary conditions and failure conditions shall be verified as applicable to the acceptance criteria.
 
-## Tooling and continuous integration
+External financial data shall be represented through deterministic test fixtures where appropriate.
 
-Use .editorconfig, dotnet format and built-in .NET analyzers. Centralize shared project configuration, compiler settings and package versions, and specify the SDK version.
+Live external provider integration tests shall be distinguished from deterministic tests.
 
-GitHub Actions will build, test, collect and report coverage, and verify formatting and static analysis. Coverage enforcement applies once production implementation begins.
+Reusable contract tests shall verify that data provider implementations satisfy their established contracts.
+
+Platform-specific behavior that cannot adequately be verified through headless testing shall be verified on applicable target platforms.
+
+### Test Traceability
+
+Tests shall identify the user story and acceptance criteria they verify using xUnit traits.
+
+Acceptance criteria shall have stable identifiers to preserve traceability as requirements evolve.
+
+## Code Coverage
+
+Code coverage shall be measured using Coverlet and reported using ReportGenerator.
+
+All handwritten production code shall target:
+
+- 100% line coverage.
+- 100% branch coverage.
+
+Coverage shall be measured and enforced independently for each applicable production project.
+
+Every coverage exclusion shall be explicitly justified and documented.
+
+Code shall not be excluded merely because it is difficult to test.
+
+Automated tests shall not be written solely to increase coverage metrics.
+
+Uncovered production code shall prompt an investigation to determine whether:
+
+- An existing acceptance criterion is inadequately tested.
+- An acceptance criterion is missing or incomplete.
+- The production code is unnecessary and should be removed.
+
+Achieving 100% code coverage shall not be considered sufficient evidence that all acceptance criteria are adequately verified.
+
+Coverage enforcement shall become applicable once production implementation begins.
+
+## Code Quality and Tooling
+
+The development environment shall utilize:
+
+- .editorconfig for consistent formatting and code style.
+- dotnet format for formatting verification.
+- Built-in .NET analyzers for static analysis.
+- Centralized compiler and project configuration.
+- Centralized NuGet package version management.
+- Explicit .NET SDK version configuration.
+
+## Continuous Integration
+
+GitHub Actions shall provide automated verification of applicable changes.
+
+Once production implementation begins, continuous integration shall verify:
+
+- Successful dependency restoration and compilation.
+- Successful execution of applicable automated tests.
+- Compliance with code coverage requirements.
+- Compliance with configured formatting and static analysis requirements.
+
+Test and coverage reports shall be made available for inspection.
 
 ## Scaffolding
 
-Scaffolding establishes the solution, projects, references, packages, configuration, documentation and tooling only. No application or test code is introduced during this phase. Remove generated sample code and avoid speculative models, interfaces, helpers and infrastructure. Temporary build limitations are acceptable if required to preserve this boundary.
+Scaffolding shall be limited to establishing:
 
-Direct commits to main by the maintainer are permitted during scaffolding. Branching strategy and repository controls will be established after scaffolding and before feature development.
+- Solution and project structure.
+- Project references.
+- Package dependencies.
+- Configuration.
+- Repository documentation.
+- Development and verification tooling.
 
-## Dependencies and licensing
+No application or test code shall be written during scaffolding.
 
-Introduce dependencies only when justified by requirements or approved tooling. Respect third-party licenses and attribution requirements, and document applicable notices when third-party material is introduced.
+Sample code and tests generated by project templates shall be removed.
 
-Changes to established architectural decisions or engineering standards require explicit agreement and documentation.
+No production implementation, including interfaces, models, helper methods or infrastructure components, shall be introduced in anticipation of future requirements.
+
+Temporary build limitations resulting from the absence of production code shall not justify introducing placeholder implementations.
+
+Direct commits to the main branch are permitted during scaffolding.
+
+Following scaffolding, implementation shall emerge through acceptance-criterion-driven TDD.
+
+## Third-Party Software
+
+Applicable third-party licensing and attribution requirements shall be observed.
+
+Third-party dependencies shall be introduced only when justified by established requirements or approved development tooling needs.
+
+Applicable third-party notices shall be maintained as dependencies and externally sourced code are introduced.
+
+## Architectural and Engineering Changes
+
+Changes to established architectural decisions, engineering standards or development methodology shall be explicitly agreed upon and reflected in the applicable project documentation.
