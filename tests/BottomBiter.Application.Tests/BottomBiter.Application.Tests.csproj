@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/BottomBiter.Application/BottomBiter.Application.csproj" />
+  </ItemGroup>
+</Project>

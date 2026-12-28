@@ -1,0 +1,34 @@
+# Rider and user settings
+.idea/
+*.DotSettings.user
+*.user
+*.suo
+
+# Build, deployment and verification output
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+coverage/
+coverage.*.json
+coverage.*.xml
+*.trx
+*.binlog
+*.apk
+*.aab
+*.ipa
+
+# Local signing material
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+
+# Local SQLite databases and sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

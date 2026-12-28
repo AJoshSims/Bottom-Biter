@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BottomBiter.Android/BottomBiter.Android.csproj" />
+    <Project Path="src/BottomBiter.Application/BottomBiter.Application.csproj" />
+    <Project Path="src/BottomBiter.Desktop/BottomBiter.Desktop.csproj" />
+    <Project Path="src/BottomBiter.Domain/BottomBiter.Domain.csproj" />
+    <Project Path="src/BottomBiter.Infrastructure/BottomBiter.Infrastructure.csproj" />
+    <Project Path="src/BottomBiter.Presentation/BottomBiter.Presentation.csproj" />
+    <Project Path="src/BottomBiter.iOS/BottomBiter.iOS.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BottomBiter.Application.Tests/BottomBiter.Application.Tests.csproj" />
+    <Project Path="tests/BottomBiter.Domain.Tests/BottomBiter.Domain.Tests.csproj" />
+    <Project Path="tests/BottomBiter.Infrastructure.Tests/BottomBiter.Infrastructure.Tests.csproj" />
+    <Project Path="tests/BottomBiter.Presentation.Tests/BottomBiter.Presentation.Tests.csproj" />
+  </Folder>
+</Solution>

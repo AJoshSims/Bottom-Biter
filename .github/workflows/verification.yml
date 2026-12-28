@@ -1,0 +1,69 @@
+name: Verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  shared:
+    name: Shared projects and test infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Check solution and restore tools
+        run: |
+          dotnet sln BottomBiter.slnx list
+          dotnet tool restore
+      - name: Restore desktop dependencies
+        run: dotnet restore src/BottomBiter.Desktop/BottomBiter.Desktop.csproj
+      - name: Build test projects and their shared libraries
+        run: |
+          for project in tests/*/*.csproj; do
+            dotnet build "$project" --configuration Release
+          done
+      - name: Verify formatting
+        run: |
+          for project in src/BottomBiter.{Domain,Application,Infrastructure,Presentation}/*.csproj tests/*/*.csproj; do
+            dotnet format "$project" --verify-no-changes --no-restore
+          done
+      - name: Check xUnit discovery during scaffolding
+        run: |
+          for project in tests/*/*.csproj; do
+            dotnet test "$project" --configuration Release --no-build --list-tests --logger "console;verbosity=detailed"
+          done
+
+  mobile:
+    name: Restore ${{ matrix.project }}
+    strategy:
+      matrix:
+        include:
+          - project: Android
+            workload: android
+            runner: ubuntu-latest
+          - project: iOS
+            workload: ios
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          global-json-file: global.json
+      - run: dotnet workload install ${{ matrix.workload }} --version 10.0.405.2
+      - run: dotnet restore src/BottomBiter.${{ matrix.project }}/BottomBiter.${{ matrix.project }}.csproj

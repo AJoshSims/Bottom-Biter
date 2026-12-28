@@ -25,6 +25,15 @@ Supporting methods, abstractions and infrastructure shall exist only insofar as 
 
 When a missing or incomplete requirement is identified, the applicable acceptance criteria shall be established or refined before implementation.
 
+### Acceptance Criterion Identifiers
+
+In each GitHub user story, prefix every bullet under `Acceptance criteria` with a permanent identifier in the form `**AC-001** —`. The issue number and identifier together uniquely identify a criterion, for example `#13/AC-003`.
+
+- Start each story at `AC-001` and assign identifiers in the original list order.
+- Give each new criterion the next unused number in that story, regardless of where it appears in the list.
+- Keep the identifier when reordering a criterion or refining its wording without changing the required behavior.
+- Retire the old identifier and assign a new one when the requirement changes substantially. Never reuse a retired identifier.
+
 ## Test-Driven Development
 
 All production implementation shall follow the Red–Green–Refactor cycle.
@@ -128,7 +137,7 @@ Platform-specific behavior that cannot adequately be verified through headless t
 
 Tests shall identify the user story and acceptance criteria they verify using xUnit traits.
 
-Acceptance criteria shall have stable identifiers to preserve traceability as requirements evolve.
+Use the GitHub issue number without the `#` prefix for the `UserStory` trait and the permanent identifier for each `AcceptanceCriterion` trait. For example, a test verifying `#13/AC-003` uses `[Trait("UserStory", "13")]` and `[Trait("AcceptanceCriterion", "AC-003")]`.
 
 ## Code Coverage
 
@@ -204,13 +213,30 @@ Direct commits to the main branch are permitted during scaffolding.
 
 Following scaffolding, implementation shall emerge through acceptance-criterion-driven TDD.
 
+### Verifying the scaffold
+
+Use the SDK pinned in [global.json](global.json). From the repository root, the following Bash commands build the four shared libraries through their test projects and check xUnit discovery.
+
+```bash
+dotnet sln BottomBiter.slnx list
+dotnet tool restore
+for project in tests/*/*.csproj; do
+    dotnet build "$project" --configuration Release
+    dotnet test "$project" --configuration Release --no-build --list-tests
+done
+```
+
+During scaffolding the test assemblies are empty. Discovery verifies the runner setup. Test results and coverage become meaningful once implementation begins.
+
+The [verification workflow](.github/workflows/verification.yml) also checks formatting and restores platform dependencies separately. The desktop executable has no entry point yet. Android targets API 36 with a minimum of API 23. Restore the iOS project on macOS with the .NET iOS workload. A solution-wide restore on Linux cannot resolve that workload.
+
 ## Third-Party Software
 
 Applicable third-party licensing and attribution requirements shall be observed.
 
 Third-party dependencies shall be introduced only when justified by established requirements or approved development tooling needs.
 
-Applicable third-party notices shall be maintained as dependencies and externally sourced code are introduced.
+Applicable [third-party notices](THIRD-PARTY-NOTICES.md) shall be maintained as dependencies and externally sourced code are introduced.
 
 ## Architectural and Engineering Changes
 
